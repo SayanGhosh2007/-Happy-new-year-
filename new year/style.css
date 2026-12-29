@@ -1,0 +1,209 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #32105c, #090014 70%);
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 25px 15px;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 850px;
+}
+
+.top-text {
+    color: #ffd700;
+    letter-spacing: 5px;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(45px, 9vw, 85px);
+    font-weight: 900;
+    line-height: 1.1;
+    text-shadow: 0 0 25px #ff00cc;
+}
+
+h1 span {
+    color: #ffd700;
+    text-shadow: 0 0 25px #ff9900;
+}
+
+.subtitle {
+    margin: 25px 0;
+    font-size: 18px;
+    color: #e5caff;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 35px 0;
+}
+
+.countdown div {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid #a855f7;
+    border-radius: 15px;
+    padding: 20px;
+    min-width: 110px;
+    box-shadow: 0 0 20px #7e22ce55;
+}
+
+.countdown span {
+    display: block;
+    font-size: 38px;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.countdown small {
+    display: block;
+    margin-top: 8px;
+    color: #ddd;
+}
+
+.message {
+    display: none;
+    margin: 30px auto;
+    animation: appear 1s ease;
+}
+
+.message h2 {
+    color: #ffd700;
+    margin-top: 25px;
+    font-size: clamp(22px, 5vw, 35px);
+}
+
+.message p {
+    margin-top: 15px;
+    line-height: 1.7;
+    color: #f3dfff;
+    font-size: 17px;
+}
+
+#finalCountdown {
+    font-size: 130px;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 0 0 35px #ff00cc;
+}
+
+button {
+    margin-top: 25px;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff00cc, #ff9900);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.footer {
+    margin-top: 40px;
+    color: #bba3cc;
+    font-size: 13px;
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.spark {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: gold;
+    animation: explode 1.5s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: translate(0,0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x),var(--y)) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#secretBtn {
+    background: linear-gradient(45deg, #ff1493, #8a2be2);
+    box-shadow: 0 0 20px #ff1493;
+    animation: glow 2s infinite alternate;
+}
+
+.secret-message {
+    display: none;
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #3b0764, #831843);
+    border: 2px solid #ffd700;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #ff00cc;
+    animation: appear 0.8s ease;
+}
+
+.secret-message h2 {
+    color: #ffd700;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.secret-message p {
+    color: white;
+    font-size: 16px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.secret-message h3 {
+    color: #ffb6e6;
+    margin-top: 20px;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 10px #ff1493;
+    }
+    to {
+        box-shadow: 0 0 30px #ffd700;
+    }
+}
+
